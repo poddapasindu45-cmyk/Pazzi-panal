@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PHANTOM PANEL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+ background:#09090d;
+ color:white;
+ font-family:Arial;
+ padding:20px;
+}
+h1 {color:#ff303d;text-align:center}
+.box {
+ background:#191922;
+ padding:20px;
+ border-radius:15px;
+ margin:15px 0;
+}
+button {
+ background:#ff303d;
+ color:white;
+ border:0;
+ padding:13px;
+ border-radius:8px;
+ width:100%;
+ margin-top:10px;
+ font-weight:bold;
+}
+select,input {
+ width:100%;
+ padding:12px;
+ margin-top:10px;
+ background:#111;
+ color:white;
+ border:1px solid #555;
+ border-radius:8px;
+}
+</style>
+</head>
+<body>
+<h1>PHANTOM PANEL</h1>
+<p style="text-align:center">ADMIN: SENASURU</p>
+
+<div class="box">
+<h3>GENERATE KEY</h3>
+<select id="days">
+<option value="1">1 DAY</option>
+<option value="7">7 DAY</option>
+<option value="30">30 DAY</option>
+</select>
+<button onclick="generate()">GENERATE KEY</button>
+<h3 id="result"></h3>
+</div>
+
+<div class="box">
+<h3>ADMIN DASHBOARD</h3>
+<p>PHANTOM LICENSE MANAGEMENT</p>
+<p>SERVER: READY TO CONNECT</p>
+</div>
+
+<script>
+function generate(){
+ let d=document.getElementById("days").value;
+ let chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ let code="";
+ for(let i=0;i<8;i++){
+  code+=chars[Math.floor(Math.random()*chars.length)];
+ }
+ document.getElementById("result").innerText=
+ "PHANTOM-"+d+"D-"+code;
+}
+</script>
+</body>
+</html>
