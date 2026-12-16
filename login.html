@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PHANTOM LOGIN</title>
+<title>PHANTOM PANEL LOGIN</title>
 <style>
 body {
   background:#09090d;
@@ -19,7 +19,6 @@ body {
 .box {
   background:#15151c;
   border:1px solid red;
-  box-shadow:0 0 20px #e00000;
   padding:30px;
   border-radius:15px;
   width:85%;
@@ -35,12 +34,7 @@ input,button {
   border-radius:7px;
 }
 input {background:#080808;color:white;border:1px solid #555;}
-button {
-  background:#e00000;
-  color:white;
-  border:0;
-  font-weight:bold;
-}
+button {background:#e00000;color:white;border:0;font-weight:bold;}
 #message {color:#ff5555;font-size:14px;}
 a {color:#ff4444;}
 </style>
@@ -48,7 +42,7 @@ a {color:#ff4444;}
 <body>
 <div class="box">
 <h1>PHANTOM</h1>
-<p>USER LOGIN / SIGN UP</p>
+<p>CREATE ACCOUNT / LOGIN</p>
 
 <input id="email" type="email" placeholder="Email address">
 <input id="password" type="password" placeholder="Password">
@@ -62,32 +56,30 @@ a {color:#ff4444;}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://oifnugojjyozwlkbpmmi.supabase.co'
-const SUPABASE_KEY = sb_publishable_C_0FUR9Bk7VO2k03aqgspQ_hcg6YHwq
+const SUPABASE_URL =https://oifnugojjyozwlkbpmmi.supabase.co/rest/v1/
+const SUPABASE_KEY =sb_publishable_C_0FUR9Bk7VO2k03aqgspQ_hcg6YHwq
 
-const db = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function signUp() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const msg = document.getElementById("message");
 
+  msg.textContent = "Creating account...";
+
   if (!email || password.length < 6) {
     msg.textContent = "Enter email and password (6+ characters).";
     return;
   }
 
-  const { error } = await db.auth.signUp({
-    email: email,
-    password: password
-  });
-
-  msg.textContent = error
-    ? error.message
-    : "Account created! Check your email if confirmation is required.";
+  try {
+    const {data, error} = await db.auth.signUp({email, password});
+    if (error) throw error;
+    msg.textContent = "Account created! Check your email if confirmation is required.";
+  } catch (error) {
+    msg.textContent = error.message;
+  }
 }
 
 async function login() {
@@ -95,14 +87,15 @@ async function login() {
   const password = document.getElementById("password").value;
   const msg = document.getElementById("message");
 
-  const { data, error } = await db.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
+  msg.textContent = "Logging in...";
 
-  msg.textContent = error
-    ? error.message
-    : "Login successful! Welcome to PHANTOM PANEL.";
+  try {
+    const {data, error} = await db.auth.signInWithPassword({email, password});
+    if (error) throw error;
+    msg.textContent = "Login successful!";
+  } catch (error) {
+    msg.textContent = error.message;
+  }
 }
 </script>
 </body>
