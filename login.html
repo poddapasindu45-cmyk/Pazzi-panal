@@ -4,99 +4,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PHANTOM ADMIN LOGIN</title>
-
+<title>PHANTOM LOGIN</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
+  background:#09090d;
+  color:white;
+  font-family:Arial;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  margin:0;
 }
-
-.login-box {
-  width: 90%;
-  max-width: 380px;
-  padding: 35px 25px;
-  background: #151515;
-  border: 1px solid #ff2020;
-  border-radius: 15px;
-  box-shadow: 0 0 25px #650000;
-  text-align: center;
+.box {
+  background:#15151c;
+  border:1px solid red;
+  box-shadow:0 0 20px #e00000;
+  padding:30px;
+  border-radius:15px;
+  width:85%;
+  max-width:350px;
+  text-align:center;
 }
-
-h1 {
-  color: #ff2525;
-  letter-spacing: 3px;
+h1 {color:red;}
+input,button {
+  box-sizing:border-box;
+  width:100%;
+  padding:13px;
+  margin:9px 0;
+  border-radius:7px;
 }
-
-p {
-  color: #aaa;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 12px 0;
-  background: #080808;
-  border: 1px solid #444;
-  border-radius: 8px;
-  color: white;
-}
-
+input {background:#080808;color:white;border:1px solid #555;}
 button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 15px;
-  background: #e60000;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+  background:#e00000;
+  color:white;
+  border:0;
+  font-weight:bold;
 }
-
-button:hover {
-  background: #ff3030;
-}
-
-a {
-  display: block;
-  margin-top: 22px;
-  color: #ff3030;
-  text-decoration: none;
-}
+#message {color:#ff5555;font-size:14px;}
+a {color:#ff4444;}
 </style>
 </head>
-
 <body>
+<div class="box">
+<h1>PHANTOM</h1>
+<p>USER LOGIN / SIGN UP</p>
 
-<div class="login-box">
-  <h1>PHANTOM</h1>
-  <p>ADMIN CONTROL PANEL</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
 
-  <form onsubmit="event.preventDefault(); alert('Backend authentication is not connected yet.');">
-    <input type="text"
-      placeholder="Admin Username"
-      required>
+<button onclick="signUp()">CREATE ACCOUNT</button>
+<button onclick="login()">LOGIN</button>
 
-    <input type="password"
-      placeholder="Admin Password"
-      required>
-
-    <button type="submit">LOGIN</button>
-  </form>
-
-  <a href="index.html">← BACK TO HOME</a>
+<p id="message"></p>
+<a href="index.html">Back to Home</a>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://oifnugojjyozwlkbpmmi.supabase.co'
+const SUPABASE_KEY = sb_publishable_C_0FUR9Bk7VO2k03aqgspQ_hcg6YHwq
+
+const db = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function signUp() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("message");
+
+  if (!email || password.length < 6) {
+    msg.textContent = "Enter email and password (6+ characters).";
+    return;
+  }
+
+  const { error } = await db.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  msg.textContent = error
+    ? error.message
+    : "Account created! Check your email if confirmation is required.";
+}
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("message");
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  msg.textContent = error
+    ? error.message
+    : "Login successful! Welcome to PHANTOM PANEL.";
+}
+</script>
 </body>
 </html>
