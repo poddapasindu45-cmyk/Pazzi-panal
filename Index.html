@@ -74,5 +74,16 @@ function generate(){
 <a href="login.html" style="display:block;background:red;color:white;padding:15px;text-align:center;border-radius:10px;text-decoration:none;font-weight:bold">
 🔐 ADMIN LOGIN
 </a>  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = 'https://oifnugojjyozwlkbpmmi.supabase.co'
+const SUPABASE_KEY = sb_publishable_C_0FUR9Bk7VO2k03aqgspQ_hcg6YHwq
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body>
 </html>
